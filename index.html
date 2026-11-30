@@ -4,284 +4,533 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b46">
+<meta name="description" content="Voz do Cidadão - Um espaço para reconhecer e valorizar os serviços públicos de Redenção, Ceará.">
 <title>Voz do Cidadão | Redenção - CE</title>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+:root {
+  --navy:#102b46;
+  --blue:#1976d2;
+  --blue-light:#eaf4ff;
+  --gold:#e6ae45;
+  --bg:#f5f7fb;
+  --white:#ffffff;
+  --text:#1b2d40;
+  --muted:#718096;
+  --border:#e6ebf1;
+  --green:#16865d;
 }
 
+* {box-sizing:border-box;margin:0;padding:0}
+
+html {scroll-behavior:smooth}
+
 body {
-  font-family: Arial, sans-serif;
-  background: #f5f7fb;
-  color: #172b42;
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+button,input,select,textarea {font:inherit}
+
+button {cursor:pointer}
+
+a {text-decoration:none;color:inherit}
+
+.container {
+  width:min(1160px,92%);
+  margin:auto;
 }
 
 header {
-  height: 76px;
-  background: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 7%;
-  box-shadow: 0 2px 15px #0000000a;
-  position: sticky;
-  top: 0;
-  z-index: 10;
+  background:white;
+  position:sticky;
+  top:0;
+  z-index:50;
+  border-bottom:1px solid var(--border);
+}
+
+.nav {
+  min-height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
 }
 
 .logo {
-  font-size: 21px;
-  font-weight: 800;
-  color: #164b80;
+  font-family:'Manrope',sans-serif;
+  font-size:21px;
+  font-weight:800;
+  color:var(--navy);
+  letter-spacing:-1px;
 }
 
-.logo span {
-  color: #2695db;
+.logo span {color:var(--blue)}
+
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:27px;
+  font-size:14px;
+  font-weight:700;
+  color:#536579;
 }
 
-nav {
-  display: flex;
-  align-items: center;
-  gap: 30px;
-}
-
-nav a {
-  text-decoration: none;
-  color: #536477;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-nav a:hover {
-  color: #1686cf;
-}
+.nav-links a:hover {color:var(--blue)}
 
 .btn {
-  background: #176bb2;
-  color: white;
-  padding: 12px 21px;
-  border-radius: 8px;
-  text-decoration: none;
-  font-weight: bold;
-  border: none;
-  cursor: pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border:0;
+  border-radius:9px;
+  padding:12px 19px;
+  background:var(--blue);
+  color:white;
+  font-weight:700;
+  transition:.2s;
 }
 
-.btn:hover {
-  background: #10558f;
+.btn:hover {filter:brightness(.94);transform:translateY(-1px)}
+
+.btn-outline {
+  background:white;
+  color:var(--navy);
+  border:1px solid var(--border);
 }
 
-.menu {
-  display: none;
-  background: none;
-  border: none;
-  font-size: 27px;
-  cursor: pointer;
-  color: #164b80;
-}
+.btn-dark {background:var(--navy)}
+
+.btn-small {padding:9px 14px;font-size:13px}
 
 .hero {
-  min-height: 510px;
+  min-height:460px;
+  display:flex;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
   background:
-    linear-gradient(90deg, rgba(8,29,49,.88), rgba(8,29,49,.25)),
-    url("https://commons.wikimedia.org/wiki/Special:FilePath/Reden%C3%A7%C3%A3o%20-%20Ceara.JPG?width=1800")
-    center 45% / cover no-repeat;
-  display: flex;
-  align-items: center;
-  padding: 65px 9%;
-  color: white;
+    linear-gradient(90deg,rgba(9,32,54,.94),rgba(9,32,54,.66),rgba(9,32,54,.24)),
+    url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=2000&q=85')
+    center/cover no-repeat;
+  color:white;
+}
+
+.hero::after {
+  content:"";
+  position:absolute;
+  bottom:-100px;
+  right:-50px;
+  width:450px;
+  height:250px;
+  background:rgba(40,137,215,.16);
+  border-radius:50%;
+  filter:blur(50px);
 }
 
 .hero-content {
-  max-width: 650px;
+  max-width:680px;
+  padding:75px 0;
+  position:relative;
+  z-index:1;
 }
 
 .location {
-  color: #a8d8ff;
-  font-size: 13px;
-  letter-spacing: 2px;
-  font-weight: bold;
-  margin-bottom: 22px;
+  display:inline-block;
+  color:#c7e4ff;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:2px;
+  margin-bottom:22px;
 }
 
 .hero h1 {
-  font-size: clamp(38px, 6vw, 65px);
-  line-height: 1.08;
-  margin-bottom: 20px;
+  font-family:'Manrope',sans-serif;
+  font-size:clamp(38px,6vw,65px);
+  line-height:1.09;
+  letter-spacing:-2px;
+  margin-bottom:20px;
 }
+
+.hero h1 span {color:#70bdff}
 
 .hero p {
-  font-size: 17px;
-  line-height: 1.8;
-  color: #e5edf5;
-  max-width: 570px;
-  margin-bottom: 30px;
+  font-size:17px;
+  line-height:1.8;
+  color:#e0eaf4;
+  max-width:580px;
+  margin-bottom:30px;
 }
 
-.hero .btn {
-  display: inline-block;
-  background: #258cdb;
+.hero-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
 }
 
-section {
-  padding: 75px 8%;
+.hero .btn {padding:15px 22px}
+
+.hero .btn-outline {
+  background:rgba(255,255,255,.1);
+  color:white;
+  border-color:rgba(255,255,255,.35);
 }
 
-.section-title {
-  text-align: center;
-  margin-bottom: 38px;
+.section {padding:75px 0}
+
+.section-heading {
+  text-align:center;
+  margin-bottom:38px;
 }
 
-.section-title h2 {
-  font-size: 30px;
-  margin-bottom: 12px;
+.section-heading h2 {
+  font-family:'Manrope',sans-serif;
+  font-size:31px;
+  letter-spacing:-1px;
+  color:var(--navy);
+  margin-bottom:10px;
 }
 
-.section-title p {
-  color: #748397;
-  line-height: 1.6;
+.section-heading p {color:var(--muted);font-size:15px}
+
+.features {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
 }
 
-.cards {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
+.feature {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:27px;
+  box-shadow:0 8px 30px rgba(20,50,80,.035);
 }
 
-.card {
-  background: white;
-  border: 1px solid #e9eef4;
-  padding: 30px;
-  border-radius: 15px;
-  box-shadow: 0 8px 25px #172b4208;
-  transition: .2s;
+.feature-icon {
+  width:48px;
+  height:48px;
+  display:grid;
+  place-items:center;
+  border-radius:13px;
+  background:var(--blue-light);
+  font-size:23px;
+  margin-bottom:20px;
 }
 
-.card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 28px #172b4215;
+.feature h3 {font-size:17px;margin-bottom:9px}
+
+.feature p {
+  font-size:14px;
+  line-height:1.7;
+  color:var(--muted);
 }
 
-.card-icon {
-  font-size: 32px;
-  margin-bottom: 18px;
+.city-banner {
+  background:var(--navy);
+  color:white;
+  border-radius:18px;
+  padding:38px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:25px;
+  overflow:hidden;
 }
 
-.card h3 {
-  font-size: 19px;
-  margin-bottom: 12px;
+.city-banner h2 {
+  font-family:'Manrope',sans-serif;
+  font-size:28px;
+  margin-bottom:10px;
 }
 
-.card p {
-  color: #718096;
-  line-height: 1.7;
-  font-size: 14px;
+.city-banner p {color:#c8d8e8;line-height:1.7;max-width:650px}
+
+.city-symbol {font-size:65px;opacity:.8}
+
+.section-white {background:white}
+
+.section-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:28px;
 }
 
-.history {
-  background: #eaf2f9;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 45px;
-  align-items: center;
+.section-top h2 {
+  font-family:'Manrope',sans-serif;
+  font-size:27px;
+  color:var(--navy);
 }
 
-.history h2 {
-  font-size: 31px;
-  margin-bottom: 18px;
+.section-top p {color:var(--muted);font-size:14px;margin-top:6px}
+
+.professionals {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
 }
 
-.history p {
-  color: #596d80;
-  line-height: 1.9;
+.professional-card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:24px;
+  transition:.2s;
 }
 
-.history img {
-  width: 100%;
-  border-radius: 16px;
-  box-shadow: 0 12px 30px #0002;
+.professional-card:hover {
+  transform:translateY(-3px);
+  box-shadow:0 12px 28px rgba(20,50,80,.07);
 }
 
-.cta {
-  text-align: center;
-  background: #12375b;
-  color: white;
+.professional-icon {
+  width:53px;
+  height:53px;
+  display:grid;
+  place-items:center;
+  background:var(--blue-light);
+  border-radius:50%;
+  font-size:25px;
+  margin-bottom:17px;
 }
 
-.cta h2 {
-  font-size: 30px;
-  margin-bottom: 15px;
+.professional-card h3 {font-size:18px;margin-bottom:6px}
+
+.professional-card .position {
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:15px;
 }
 
-.cta p {
-  color: #d0dfec;
-  margin-bottom: 25px;
-  line-height: 1.7;
+.rating {
+  color:#e7a92f;
+  font-size:18px;
+  letter-spacing:2px;
 }
+
+.rating-info {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:5px;
+}
+
+.evaluate-btn {width:100%;margin-top:18px}
+
+.empty-state {
+  grid-column:1/-1;
+  text-align:center;
+  padding:45px 20px;
+  border:1px dashed #cbd6e2;
+  border-radius:15px;
+  color:var(--muted);
+  background:white;
+}
+
+.empty-state strong {display:block;color:var(--navy);margin-bottom:8px}
+
+.how-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+}
+
+.step {
+  text-align:center;
+  padding:25px;
+}
+
+.step-number {
+  width:43px;
+  height:43px;
+  margin:0 auto 17px;
+  display:grid;
+  place-items:center;
+  background:var(--blue);
+  color:white;
+  font-weight:800;
+  border-radius:50%;
+}
+
+.step h3 {margin-bottom:9px}
+
+.step p {font-size:14px;line-height:1.7;color:var(--muted)}
 
 footer {
-  background: #0c243b;
-  color: #b8c9d8;
-  text-align: center;
-  padding: 28px 15px;
-  font-size: 13px;
-  line-height: 2;
+  background:#0b2035;
+  color:white;
+  padding:45px 0 25px;
 }
 
-footer a {
-  color: #9dccf0;
+.footer-content {
+  display:flex;
+  justify-content:space-between;
+  gap:25px;
+  flex-wrap:wrap;
+  margin-bottom:35px;
 }
 
-@media(max-width: 750px) {
-  header {
-    padding: 0 5%;
-  }
+footer p {color:#aebdcd;font-size:13px;line-height:1.8}
 
-  nav {
-    display: none;
-    position: absolute;
-    top: 76px;
-    left: 0;
-    width: 100%;
-    background: white;
-    padding: 25px;
-    flex-direction: column;
-    align-items: stretch;
-    box-shadow: 0 10px 20px #0001;
-  }
+.footer-bottom {
+  border-top:1px solid rgba(255,255,255,.12);
+  padding-top:20px;
+  color:#aebdcd;
+  font-size:12px;
+  text-align:center;
+}
 
-  nav.active {
-    display: flex;
-  }
+.modal {
+  position:fixed;
+  inset:0;
+  background:rgba(5,18,32,.72);
+  z-index:100;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  overflow-y:auto;
+}
 
-  .menu {
-    display: block;
-  }
+.modal.open {display:flex}
 
-  .hero {
-    min-height: 480px;
-    padding: 55px 7%;
-    background-position: center;
-  }
+.modal-box {
+  background:white;
+  width:min(460px,100%);
+  padding:30px;
+  border-radius:17px;
+  position:relative;
+  margin:auto;
+}
 
-  .hero p {
-    font-size: 15px;
-  }
+.modal-box h2 {
+  font-family:'Manrope',sans-serif;
+  color:var(--navy);
+  margin-bottom:8px;
+}
 
-  section {
-    padding: 55px 6%;
-  }
+.modal-subtitle {
+  color:var(--muted);
+  font-size:14px;
+  margin-bottom:24px;
+  line-height:1.6;
+}
 
-  .cards {
-    grid-template-columns: 1fr;
-  }
+.close {
+  position:absolute;
+  top:15px;
+  right:17px;
+  border:0;
+  background:none;
+  font-size:25px;
+  color:var(--muted);
+}
 
-  .history {
-    grid-template-columns: 1fr;
-  }
+.form-group {margin-bottom:16px}
+
+.form-group label {
+  display:block;
+  font-size:13px;
+  font-weight:700;
+  margin-bottom:7px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width:100%;
+  border:1px solid #dce3eb;
+  background:#fbfcfe;
+  padding:13px;
+  border-radius:9px;
+  outline:none;
+  color:var(--text);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px rgba(25,118,210,.09);
+}
+
+.form-group textarea {resize:vertical;min-height:100px}
+
+.form-submit {width:100%;margin-top:5px}
+
+.switch-text {
+  text-align:center;
+  margin-top:19px;
+  font-size:13px;
+  color:var(--muted);
+}
+
+.switch-text button {
+  border:0;
+  background:none;
+  color:var(--blue);
+  font-weight:800;
+}
+
+.form-message {
+  display:none;
+  padding:12px;
+  border-radius:8px;
+  font-size:13px;
+  margin-bottom:15px;
+  line-height:1.5;
+}
+
+.form-message.show {display:block}
+.form-message.error {background:#fff0f0;color:#a32c2c}
+.form-message.success {background:#eaf8f0;color:#166b43}
+
+.user-area {
+  display:none;
+  align-items:center;
+  gap:10px;
+  font-size:13px;
+  font-weight:700;
+}
+
+.user-area.visible {display:flex}
+
+.user-name {color:var(--navy)}
+
+.mobile-menu {display:none}
+
+.hidden {display:none!important}
+
+@media(max-width:800px) {
+  .nav-links {gap:12px}
+  .nav-links a:not(.btn) {display:none}
+  .features,.professionals,.how-grid {grid-template-columns:1fr 1fr}
+  .hero {min-height:420px}
+}
+
+@media(max-width:540px) {
+  .nav {min-height:67px}
+  .logo {font-size:18px}
+  .nav-links {gap:7px}
+  .nav-links .btn {padding:9px 11px;font-size:12px}
+  .features,.professionals,.how-grid {grid-template-columns:1fr}
+  .hero h1 {font-size:42px}
+  .hero p {font-size:15px}
+  .section {padding:55px 0}
+  .section-heading h2 {font-size:26px}
+  .city-banner {padding:25px}
+  .city-symbol {display:none}
+  .section-top {align-items:flex-start;flex-direction:column}
+  .modal-box {padding:24px 20px}
 }
 </style>
 </head>
@@ -289,131 +538,819 @@ footer a {
 <body>
 
 <header>
-  <div class="logo">VOZ DO <span>CIDADÃO.</span></div>
+  <div class="container nav">
+    <a href="#" class="logo">VOZ DO <span>CIDADÃO.</span></a>
 
-  <button class="menu" onclick="menuToggle()">☰</button>
+    <nav class="nav-links">
+      <a href="#inicio">Início</a>
+      <a href="#cidade">Nossa cidade</a>
+      <a href="#profissionais">Avaliações</a>
+      <a href="#como-funciona">Como funciona</a>
 
-  <nav id="nav">
-    <a href="#inicio" onclick="menuToggle()">Início</a>
-    <a href="#sobre" onclick="menuToggle()">Nossa cidade</a>
-    <a href="#funciona" onclick="menuToggle()">Como funciona</a>
-    <a href="#participar" class="btn" onclick="menuToggle()">Participar</a>
-  </nav>
+      <button class="btn" id="loginButton" onclick="openModal('loginModal')">
+        Entrar
+      </button>
+
+      <div class="user-area" id="userArea">
+        <span class="user-name" id="userName"></span>
+        <button class="btn btn-outline btn-small" onclick="logout()">
+          Sair
+        </button>
+      </div>
+    </nav>
+  </div>
 </header>
 
 <main>
 
-<div class="hero" id="inicio">
-  <div class="hero-content">
-    <div class="location">📍 REDENÇÃO — CEARÁ</div>
+<section class="hero" id="inicio">
+  <div class="container">
+    <div class="hero-content">
+      <div class="location">📍 REDENÇÃO — CEARÁ</div>
 
-    <h1>A voz da cidade merece ser ouvida.</h1>
+      <h1>A voz da cidade <span>merece ser ouvida.</span></h1>
 
-    <p>
-      Um espaço para reconhecer, avaliar e valorizar
-      as pessoas que fazem a diferença nos serviços
-      públicos de Redenção.
-    </p>
-
-    <a href="#funciona" class="btn">Conheça o projeto →</a>
-  </div>
-</div>
-
-<section id="funciona">
-  <div class="section-title">
-    <h2>Participe da sua cidade</h2>
-    <p>Uma plataforma para aproximar a população dos serviços públicos.</p>
-  </div>
-
-  <div class="cards">
-
-    <div class="card">
-      <div class="card-icon">⭐</div>
-      <h3>Avalie profissionais</h3>
       <p>
-        Reconheça os profissionais que prestam
-        um bom serviço à população.
+        Um espaço para reconhecer, avaliar e valorizar as pessoas
+        que fazem a diferença nos serviços públicos de Redenção.
+        Sua participação ajuda a construir uma cidade melhor.
       </p>
-    </div>
 
-    <div class="card">
-      <div class="card-icon">💬</div>
-      <h3>Deixe sua mensagem</h3>
-      <p>
-        Compartilhe sua experiência e
-        deixe uma mensagem respeitosa.
-      </p>
-    </div>
+      <div class="hero-actions">
+        <a href="#profissionais" class="btn">
+          Conheça os profissionais →
+        </a>
 
-    <div class="card">
-      <div class="card-icon">🤝</div>
-      <h3>Valorize quem trabalha</h3>
-      <p>
-        Ajude a dar visibilidade às pessoas
-        que fazem a diferença na cidade.
-      </p>
+        <button class="btn btn-outline" onclick="openModal('registerModal')">
+          Participar do projeto
+        </button>
+      </div>
     </div>
-
   </div>
 </section>
 
-<section class="history" id="sobre">
+<section class="section">
+  <div class="container">
+    <div class="section-heading">
+      <h2>Participe da sua cidade</h2>
+      <p>Uma plataforma de participação e reconhecimento público.</p>
+    </div>
 
-  <div>
-    <h2>Redenção, uma cidade de história e conquistas.</h2>
+    <div class="features">
+      <article class="feature">
+        <div class="feature-icon">⭐</div>
+        <h3>Avalie profissionais</h3>
+        <p>
+          Reconheça os profissionais que prestam um bom serviço
+          à população.
+        </p>
+      </article>
 
-    <p>
-      Redenção, no Ceará, ocupa um lugar especial
-      na história do Brasil. Em 1883, tornou-se
-      pioneira na libertação das pessoas escravizadas
-      em seu território, antes da abolição nacional.
+      <article class="feature">
+        <div class="feature-icon">💬</div>
+        <h3>Deixe sua mensagem</h3>
+        <p>
+          Compartilhe sua experiência com respeito e ajude
+          a valorizar um bom atendimento.
+        </p>
+      </article>
 
-      <br><br>
-
-      Uma cidade que carrega uma história de
-      liberdade, coragem e transformação.
-      Este portal nasce para valorizar também
-      as pessoas que ajudam a construir seu futuro.
-    </p>
+      <article class="feature">
+        <div class="feature-icon">🤝</div>
+        <h3>Valorize quem trabalha</h3>
+        <p>
+          Dê visibilidade às pessoas que fazem a diferença
+          na nossa comunidade.
+        </p>
+      </article>
+    </div>
   </div>
-
-  <img
-    src="https://commons.wikimedia.org/wiki/Special:FilePath/Reden%C3%A7%C3%A3o%20-%20Ceara.JPG?width=1000"
-    alt="Vista de Redenção, Ceará"
-  >
-
 </section>
 
-<section class="cta" id="participar">
-  <h2>Sua participação faz a diferença.</h2>
+<section class="section" id="cidade">
+  <div class="container">
+    <div class="city-banner">
+      <div>
+        <h2>Redenção, terra de história e liberdade.</h2>
+        <p>
+          Nossa cidade carrega uma história importante na luta
+          pela liberdade. Foi pioneira na abolição da escravidão
+          no Brasil, em 1883. Um lugar de memória, cultura e
+          participação cidadã.
+        </p>
+      </div>
+      <div class="city-symbol">🏛️</div>
+    </div>
+  </div>
+</section>
 
-  <p>
-    Em breve você poderá criar sua conta,
-    avaliar profissionais e participar
-    deste espaço de reconhecimento popular.
-  </p>
+<section class="section section-white" id="profissionais">
+  <div class="container">
+    <div class="section-top">
+      <div>
+        <h2>Profissionais da nossa cidade</h2>
+        <p>Conheça e reconheça quem trabalha por Redenção.</p>
+      </div>
 
-  <a href="#inicio" class="btn">Voltar ao início ↑</a>
+      <button class="btn btn-small" onclick="openModal('registerModal')">
+        Fazer cadastro
+      </button>
+    </div>
+
+    <div class="professionals" id="professionalsList">
+      <div class="empty-state">
+        <strong>Carregando profissionais...</strong>
+        Aguarde um instante.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="como-funciona">
+  <div class="container">
+    <div class="section-heading">
+      <h2>Como funciona?</h2>
+      <p>Participar é simples e rápido.</p>
+    </div>
+
+    <div class="how-grid">
+      <article class="step">
+        <div class="step-number">1</div>
+        <h3>Crie sua conta</h3>
+        <p>Faça seu cadastro gratuito para participar da plataforma.</p>
+      </article>
+
+      <article class="step">
+        <div class="step-number">2</div>
+        <h3>Escolha o profissional</h3>
+        <p>Encontre o servidor público que deseja reconhecer.</p>
+      </article>
+
+      <article class="step">
+        <div class="step-number">3</div>
+        <h3>Deixe sua avaliação</h3>
+        <p>Escolha suas estrelas e escreva uma mensagem respeitosa.</p>
+      </article>
+    </div>
+  </div>
 </section>
 
 </main>
 
 <footer>
-  <strong>VOZ DO CIDADÃO</strong><br>
-  Redenção — Ceará<br>
-  Um espaço de participação e reconhecimento popular.<br>
-  <small>
-    Fotografia: P397s362 / Wikimedia Commons,
-    licença CC BY-SA 4.0.
-    <a href="https://creativecommons.org/licenses/by-sa/4.0/"
-       target="_blank">Licença da imagem</a>.
-  </small>
+  <div class="container">
+    <div class="footer-content">
+      <div>
+        <div class="logo" style="color:white;margin-bottom:12px">
+          VOZ DO <span>CIDADÃO.</span>
+        </div>
+        <p>Um espaço de participação e reconhecimento cidadão.</p>
+        <p>Redenção — Ceará, Brasil.</p>
+      </div>
+
+      <div>
+        <p><strong style="color:white">Navegação</strong></p>
+        <p><a href="#inicio">Início</a></p>
+        <p><a href="#cidade">Nossa cidade</a></p>
+        <p><a href="#profissionais">Avaliações</a></p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      © 2026 Voz do Cidadão. Projeto independente de participação cidadã.
+      Não é um portal oficial da Prefeitura de Redenção.
+    </div>
+  </div>
 </footer>
 
+<!-- MODAL DE CADASTRO -->
+
+<div class="modal" id="registerModal">
+  <div class="modal-box">
+    <button class="close" onclick="closeModals()">×</button>
+
+    <h2>Crie sua conta</h2>
+    <p class="modal-subtitle">
+      Faça parte do Voz do Cidadão.
+    </p>
+
+    <div id="registerMessage" class="form-message"></div>
+
+    <form id="registerForm">
+      <div class="form-group">
+        <label>Nome completo</label>
+        <input type="text" id="registerName" required maxlength="100"
+          placeholder="Digite seu nome">
+      </div>
+
+      <div class="form-group">
+        <label>Seu e-mail</label>
+        <input type="email" id="registerEmail" required
+          placeholder="seuemail@email.com">
+      </div>
+
+      <div class="form-group">
+        <label>Você é:</label>
+        <select id="accountType" required>
+          <option value="citizen">Cidadão</option>
+          <option value="public_servant">Servidor público / Ocupa cargo público</option>
+        </select>
+      </div>
+
+      <div class="form-group hidden" id="jobGroup">
+        <label>Qual seu cargo ou função?</label>
+        <input type="text" id="jobTitle" maxlength="100"
+          placeholder="Ex.: Vereador, dentista, gari...">
+        <small style="color:#718096">
+          A informação será declarada pelo usuário e precisará ser verificada.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label>Crie uma senha</label>
+        <input type="password" id="registerPassword" required
+          minlength="8" placeholder="Mínimo de 8 caracteres">
+      </div>
+
+      <button class="btn form-submit" type="submit">
+        Criar minha conta
+      </button>
+    </form>
+
+    <div class="switch-text">
+      Já possui conta?
+      <button onclick="switchModal('registerModal','loginModal')">
+        Fazer login
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DE LOGIN -->
+
+<div class="modal" id="loginModal">
+  <div class="modal-box">
+    <button class="close" onclick="closeModals()">×</button>
+
+    <h2>Bem-vindo de volta!</h2>
+    <p class="modal-subtitle">
+      Entre para participar do Voz do Cidadão.
+    </p>
+
+    <div id="loginMessage" class="form-message"></div>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label>E-mail</label>
+        <input type="email" id="loginEmail" required
+          placeholder="Seu e-mail">
+      </div>
+
+      <div class="form-group">
+        <label>Senha</label>
+        <input type="password" id="loginPassword" required
+          placeholder="Sua senha">
+      </div>
+
+      <button class="btn form-submit" type="submit">
+        Entrar na minha conta
+      </button>
+    </form>
+
+    <div class="switch-text">
+      Ainda não tem conta?
+      <button onclick="switchModal('loginModal','registerModal')">
+        Cadastre-se
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DE AVALIAÇÃO -->
+
+<div class="modal" id="evaluationModal">
+  <div class="modal-box">
+    <button class="close" onclick="closeModals()">×</button>
+
+    <h2>Avaliar profissional</h2>
+    <p class="modal-subtitle" id="evaluationProfessionalName"></p>
+
+    <div id="evaluationMessage" class="form-message"></div>
+
+    <form id="evaluationForm">
+      <input type="hidden" id="evaluationProfessionalId">
+
+      <div class="form-group">
+        <label>Sua avaliação</label>
+        <select id="evaluationRating" required>
+          <option value="5">★★★★★ - Excelente</option>
+          <option value="4">★★★★☆ - Muito bom</option>
+          <option value="3">★★★☆☆ - Bom</option>
+          <option value="2">★★☆☆☆ - Regular</option>
+          <option value="1">★☆☆☆☆ - Precisa melhorar</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Sua mensagem</label>
+        <textarea id="evaluationComment" maxlength="500"
+          placeholder="Conte sua experiência com respeito (opcional)"></textarea>
+      </div>
+
+      <button class="btn form-submit" type="submit">
+        Enviar avaliação
+      </button>
+    </form>
+
+    <p class="switch-text">
+      Sua avaliação será enviada para análise antes de aparecer publicamente.
+    </p>
+  </div>
+</div>
+
 <script>
-function menuToggle() {
-  document.getElementById("nav").classList.toggle("active");
+// ==========================================
+// CONFIGURAÇÃO DO SUPABASE
+// ==========================================
+
+// SUBSTITUA OS DOIS VALORES ABAIXO
+// Nunca coloque sua chave SECRET ou service_role aqui.
+
+const SUPABASE_URL = "COLOQUE_AQUI_SEU_PROJECT_URL";
+const SUPABASE_KEY = "COLOQUE_AQUI_SUA_PUBLISHABLE_KEY";
+
+let db = null;
+let currentUser = null;
+let professionals = [];
+
+const configured =
+  SUPABASE_URL.startsWith("https://") &&
+  SUPABASE_URL.endsWith(".supabase.co") &&
+  SUPABASE_KEY.startsWith("sb_publishable_");
+
+if (configured && window.supabase) {
+  db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+} else {
+  console.warn("Configure o Project URL e a Publishable Key.");
 }
+
+// ==========================================
+// FUNÇÕES DE INTERFACE
+// ==========================================
+
+function openModal(id) {
+  closeModals();
+  document.getElementById(id).classList.add("open");
+}
+
+function closeModals() {
+  document.querySelectorAll(".modal").forEach(modal => {
+    modal.classList.remove("open");
+  });
+}
+
+function switchModal(from, to) {
+  document.getElementById(from).classList.remove("open");
+  document.getElementById(to).classList.add("open");
+}
+
+document.querySelectorAll(".modal").forEach(modal => {
+  modal.addEventListener("click", event => {
+    if (event.target === modal) closeModals();
+  });
+});
+
+function showMessage(id, message, type) {
+  const element = document.getElementById(id);
+  element.textContent = message;
+  element.className = "form-message show " + type;
+}
+
+function clearMessage(id) {
+  const element = document.getElementById(id);
+  element.textContent = "";
+  element.className = "form-message";
+}
+
+// ==========================================
+// TIPO DE CONTA
+// ==========================================
+
+document.getElementById("accountType").addEventListener("change", event => {
+  const isServant = event.target.value === "public_servant";
+
+  document.getElementById("jobGroup").classList.toggle(
+    "hidden",
+    !isServant
+  );
+
+  document.getElementById("jobTitle").required = isServant;
+});
+
+// ==========================================
+// CADASTRO
+// ==========================================
+
+document.getElementById("registerForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  if (!db) {
+    showMessage("registerMessage",
+      "Configure primeiro as informações de conexão do Supabase.",
+      "error");
+    return;
+  }
+
+  const name = document.getElementById("registerName").value.trim();
+  const email = document.getElementById("registerEmail").value.trim();
+  const password = document.getElementById("registerPassword").value;
+  const accountType = document.getElementById("accountType").value;
+  const jobTitle = document.getElementById("jobTitle").value.trim();
+
+  if (name.length < 3) {
+    showMessage("registerMessage","Informe seu nome completo.","error");
+    return;
+  }
+
+  if (password.length < 8) {
+    showMessage("registerMessage","A senha precisa ter pelo menos 8 caracteres.","error");
+    return;
+  }
+
+  if (accountType === "public_servant" && !jobTitle) {
+    showMessage("registerMessage","Informe seu cargo ou função.","error");
+    return;
+  }
+
+  const button = event.submitter;
+  button.disabled = true;
+  button.textContent = "Criando conta...";
+
+  const {data,error} = await db.auth.signUp({
+    email,
+    password,
+    options: {
+      emailRedirectTo: window.location.origin + window.location.pathname,
+      data: {
+        full_name: name,
+        account_type: accountType,
+        job_title: accountType === "public_servant" ? jobTitle : null
+      }
+    }
+  });
+
+  button.disabled = false;
+  button.textContent = "Criar minha conta";
+
+  if (error) {
+    showMessage("registerMessage",error.message,"error");
+    return;
+  }
+
+  if (data.session) {
+    showMessage("registerMessage","Conta criada! Bem-vindo ao Voz do Cidadão.","success");
+    setTimeout(() => {
+      closeModals();
+      document.getElementById("registerForm").reset();
+      updateUser(data.user);
+      loadProfessionals();
+    },1000);
+  } else {
+    showMessage("registerMessage",
+      "Cadastro realizado! Confira seu e-mail para confirmar a conta antes de entrar.",
+      "success");
+  }
+});
+
+// ==========================================
+// LOGIN
+// ==========================================
+
+document.getElementById("loginForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  if (!db) {
+    showMessage("loginMessage","Configure primeiro a conexão do Supabase.","error");
+    return;
+  }
+
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+
+  const button = event.submitter;
+  button.disabled = true;
+  button.textContent = "Entrando...";
+
+  const {data,error} = await db.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  button.disabled = false;
+  button.textContent = "Entrar na minha conta";
+
+  if (error) {
+    showMessage("loginMessage",error.message,"error");
+    return;
+  }
+
+  updateUser(data.user);
+  closeModals();
+  document.getElementById("loginForm").reset();
+  await loadProfessionals();
+});
+
+// ==========================================
+// SESSÃO E SAÍDA
+// ==========================================
+
+async function updateUser(user) {
+  currentUser = user;
+
+  const loginButton = document.getElementById("loginButton");
+  const userArea = document.getElementById("userArea");
+
+  if (user) {
+    loginButton.style.display = "none";
+    userArea.classList.add("visible");
+
+    let displayName = user.user_metadata?.full_name || user.email;
+
+    document.getElementById("userName").textContent =
+      "Olá, " + displayName.split(" ")[0];
+  } else {
+    loginButton.style.display = "inline-flex";
+    userArea.classList.remove("visible");
+    document.getElementById("userName").textContent = "";
+  }
+}
+
+async function logout() {
+  if (!db) return;
+
+  const {error} = await db.auth.signOut();
+
+  if (error) {
+    alert("Não foi possível sair da conta: " + error.message);
+    return;
+  }
+
+  updateUser(null);
+  loadProfessionals();
+}
+
+async function initializeAuth() {
+  if (!db) return;
+
+  const {data} = await db.auth.getSession();
+  updateUser(data.session?.user || null);
+
+  db.auth.onAuthStateChange((_event,session) => {
+    updateUser(session?.user || null);
+  });
+}
+
+// ==========================================
+// PROFISSIONAIS E AVALIAÇÕES
+// ==========================================
+
+async function loadProfessionals() {
+  const list = document.getElementById("professionalsList");
+
+  if (!db) {
+    list.innerHTML = `
+      <div class="empty-state">
+        <strong>Conexão ainda não configurada.</strong>
+        Configure o endereço e a chave pública do Supabase.
+      </div>`;
+    return;
+  }
+
+  list.innerHTML = `
+    <div class="empty-state">
+      <strong>Carregando...</strong>
+      Buscando os profissionais cadastrados.
+    </div>`;
+
+  const {data,error} = await db
+    .from("professionals")
+    .select("id,name,position,department,active")
+    .eq("active",true)
+    .order("name");
+
+  if (error) {
+    list.innerHTML = `
+      <div class="empty-state">
+        <strong>Não foi possível carregar os profissionais.</strong>
+        Verifique a conexão e as permissões do banco de dados.
+      </div>`;
+    console.error(error);
+    return;
+  }
+
+  professionals = data || [];
+
+  if (!professionals.length) {
+    list.innerHTML = `
+      <div class="empty-state">
+        <strong>Estamos preparando nosso mural!</strong>
+        Os profissionais de Redenção aparecerão aqui assim que forem cadastrados.
+      </div>`;
+    return;
+  }
+
+  const {data:evaluations} = await db
+    .from("evaluations")
+    .select("professional_id,rating")
+    .eq("status","approved");
+
+  const stats = {};
+
+  (evaluations || []).forEach(item => {
+    if (!stats[item.professional_id]) {
+      stats[item.professional_id] = {total:0,count:0};
+    }
+
+    stats[item.professional_id].total += item.rating;
+    stats[item.professional_id].count++;
+  });
+
+  list.innerHTML = professionals.map(professional => {
+    const stat = stats[professional.id] || {total:0,count:0};
+    const average = stat.count
+      ? (stat.total / stat.count).toFixed(1)
+      : "0.0";
+
+    const stars = stat.count
+      ? "★".repeat(Math.round(Number(average))) +
+        "☆".repeat(5 - Math.round(Number(average)))
+      : "☆☆☆☆☆";
+
+    const emoji = professional.position.toLowerCase().includes("gari")
+      ? "🧹"
+      : professional.position.toLowerCase().includes("dent")
+      ? "🦷"
+      : professional.position.toLowerCase().includes("vereador") ||
+        professional.position.toLowerCase().includes("prefeito")
+      ? "🏛️"
+      : "👤";
+
+    return `
+      <article class="professional-card">
+        <div class="professional-icon">${emoji}</div>
+        <h3>${escapeHTML(professional.name)}</h3>
+        <p class="position">${escapeHTML(professional.position)}</p>
+        <div class="rating">${stars}</div>
+        <div class="rating-info">
+          ${stat.count ? average + " de 5 • " + stat.count + " avaliação(ões)" : "Ainda sem avaliações"}
+        </div>
+        <button class="btn evaluate-btn"
+          onclick="openEvaluation('${professional.id}')">
+          Avaliar profissional
+        </button>
+      </article>`;
+  }).join("");
+}
+
+function escapeHTML(value) {
+  return String(value || "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+// ==========================================
+// ABRIR FORMULÁRIO DE AVALIAÇÃO
+// ==========================================
+
+async function openEvaluation(id) {
+  if (!currentUser) {
+    openModal("loginModal");
+    showMessage("loginMessage",
+      "Entre na sua conta para avaliar um profissional.",
+      "error");
+    return;
+  }
+
+  const professional = professionals.find(item => item.id === id);
+  if (!professional) return;
+
+  const {data:existing,error} = await db
+    .from("evaluations")
+    .select("id")
+    .eq("user_id",currentUser.id)
+    .eq("professional_id",id)
+    .maybeSingle();
+
+  if (error) {
+    alert("Não foi possível verificar sua avaliação.");
+    return;
+  }
+
+  if (existing) {
+    alert("Você já enviou uma avaliação para este profissional.");
+    return;
+  }
+
+  document.getElementById("evaluationProfessionalId").value = id;
+  document.getElementById("evaluationProfessionalName").textContent =
+    professional.name + " — " + professional.position;
+
+  document.getElementById("evaluationRating").value = "5";
+  document.getElementById("evaluationComment").value = "";
+
+  clearMessage("evaluationMessage");
+  openModal("evaluationModal");
+}
+
+// ==========================================
+// ENVIAR AVALIAÇÃO
+// ==========================================
+
+document.getElementById("evaluationForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  if (!currentUser) {
+    closeModals();
+    openModal("loginModal");
+    return;
+  }
+
+  const professionalId =
+    document.getElementById("evaluationProfessionalId").value;
+
+  const rating =
+    Number(document.getElementById("evaluationRating").value);
+
+  const comment =
+    document.getElementById("evaluationComment").value.trim();
+
+  if (comment.length > 500) {
+    showMessage("evaluationMessage","A mensagem deve ter até 500 caracteres.","error");
+    return;
+  }
+
+  const button = event.submitter;
+  button.disabled = true;
+  button.textContent = "Enviando...";
+
+  const {error} = await db
+    .from("evaluations")
+    .insert({
+      user_id:currentUser.id,
+      professional_id:professionalId,
+      rating,
+      comment:comment || null,
+      status:"pending"
+    });
+
+  button.disabled = false;
+  button.textContent = "Enviar avaliação";
+
+  if (error) {
+    if (error.code === "23505") {
+      showMessage("evaluationMessage",
+        "Você já enviou uma avaliação para este profissional.",
+        "error");
+    } else {
+      showMessage("evaluationMessage",
+        "Não foi possível enviar. Verifique sua conexão e tente novamente.",
+        "error");
+    }
+
+    console.error(error);
+    return;
+  }
+
+  showMessage("evaluationMessage",
+    "Sua avaliação foi enviada! Ela ficará aguardando aprovação antes de aparecer publicamente.",
+    "success");
+
+  setTimeout(() => {
+    closeModals();
+    document.getElementById("evaluationForm").reset();
+  },2200);
+});
+
+// ==========================================
+// INICIALIZAÇÃO
+// ==========================================
+
+async function startSite() {
+  if (!db) {
+    loadProfessionals();
+    return;
+  }
+
+  await initializeAuth();
+  await loadProfessionals();
+}
+
+startSite();
+
 </script>
 
 </body>
