@@ -1,0 +1,420 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voz do Cidadão | Redenção - CE</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f7fb;
+  color: #172b42;
+}
+
+header {
+  height: 76px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 7%;
+  box-shadow: 0 2px 15px #0000000a;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: 800;
+  color: #164b80;
+}
+
+.logo span {
+  color: #2695db;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #536477;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+nav a:hover {
+  color: #1686cf;
+}
+
+.btn {
+  background: #176bb2;
+  color: white;
+  padding: 12px 21px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #10558f;
+}
+
+.menu {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 27px;
+  cursor: pointer;
+  color: #164b80;
+}
+
+.hero {
+  min-height: 510px;
+  background:
+    linear-gradient(90deg, rgba(8,29,49,.88), rgba(8,29,49,.25)),
+    url("https://commons.wikimedia.org/wiki/Special:FilePath/Reden%C3%A7%C3%A3o%20-%20Ceara.JPG?width=1800")
+    center 45% / cover no-repeat;
+  display: flex;
+  align-items: center;
+  padding: 65px 9%;
+  color: white;
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.location {
+  color: #a8d8ff;
+  font-size: 13px;
+  letter-spacing: 2px;
+  font-weight: bold;
+  margin-bottom: 22px;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 6vw, 65px);
+  line-height: 1.08;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  font-size: 17px;
+  line-height: 1.8;
+  color: #e5edf5;
+  max-width: 570px;
+  margin-bottom: 30px;
+}
+
+.hero .btn {
+  display: inline-block;
+  background: #258cdb;
+}
+
+section {
+  padding: 75px 8%;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 38px;
+}
+
+.section-title h2 {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.section-title p {
+  color: #748397;
+  line-height: 1.6;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.card {
+  background: white;
+  border: 1px solid #e9eef4;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px #172b4208;
+  transition: .2s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px #172b4215;
+}
+
+.card-icon {
+  font-size: 32px;
+  margin-bottom: 18px;
+}
+
+.card h3 {
+  font-size: 19px;
+  margin-bottom: 12px;
+}
+
+.card p {
+  color: #718096;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.history {
+  background: #eaf2f9;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 45px;
+  align-items: center;
+}
+
+.history h2 {
+  font-size: 31px;
+  margin-bottom: 18px;
+}
+
+.history p {
+  color: #596d80;
+  line-height: 1.9;
+}
+
+.history img {
+  width: 100%;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px #0002;
+}
+
+.cta {
+  text-align: center;
+  background: #12375b;
+  color: white;
+}
+
+.cta h2 {
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.cta p {
+  color: #d0dfec;
+  margin-bottom: 25px;
+  line-height: 1.7;
+}
+
+footer {
+  background: #0c243b;
+  color: #b8c9d8;
+  text-align: center;
+  padding: 28px 15px;
+  font-size: 13px;
+  line-height: 2;
+}
+
+footer a {
+  color: #9dccf0;
+}
+
+@media(max-width: 750px) {
+  header {
+    padding: 0 5%;
+  }
+
+  nav {
+    display: none;
+    position: absolute;
+    top: 76px;
+    left: 0;
+    width: 100%;
+    background: white;
+    padding: 25px;
+    flex-direction: column;
+    align-items: stretch;
+    box-shadow: 0 10px 20px #0001;
+  }
+
+  nav.active {
+    display: flex;
+  }
+
+  .menu {
+    display: block;
+  }
+
+  .hero {
+    min-height: 480px;
+    padding: 55px 7%;
+    background-position: center;
+  }
+
+  .hero p {
+    font-size: 15px;
+  }
+
+  section {
+    padding: 55px 6%;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .history {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">VOZ DO <span>CIDADÃO.</span></div>
+
+  <button class="menu" onclick="menuToggle()">☰</button>
+
+  <nav id="nav">
+    <a href="#inicio" onclick="menuToggle()">Início</a>
+    <a href="#sobre" onclick="menuToggle()">Nossa cidade</a>
+    <a href="#funciona" onclick="menuToggle()">Como funciona</a>
+    <a href="#participar" class="btn" onclick="menuToggle()">Participar</a>
+  </nav>
+</header>
+
+<main>
+
+<div class="hero" id="inicio">
+  <div class="hero-content">
+    <div class="location">📍 REDENÇÃO — CEARÁ</div>
+
+    <h1>A voz da cidade merece ser ouvida.</h1>
+
+    <p>
+      Um espaço para reconhecer, avaliar e valorizar
+      as pessoas que fazem a diferença nos serviços
+      públicos de Redenção.
+    </p>
+
+    <a href="#funciona" class="btn">Conheça o projeto →</a>
+  </div>
+</div>
+
+<section id="funciona">
+  <div class="section-title">
+    <h2>Participe da sua cidade</h2>
+    <p>Uma plataforma para aproximar a população dos serviços públicos.</p>
+  </div>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-icon">⭐</div>
+      <h3>Avalie profissionais</h3>
+      <p>
+        Reconheça os profissionais que prestam
+        um bom serviço à população.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">💬</div>
+      <h3>Deixe sua mensagem</h3>
+      <p>
+        Compartilhe sua experiência e
+        deixe uma mensagem respeitosa.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">🤝</div>
+      <h3>Valorize quem trabalha</h3>
+      <p>
+        Ajude a dar visibilidade às pessoas
+        que fazem a diferença na cidade.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section class="history" id="sobre">
+
+  <div>
+    <h2>Redenção, uma cidade de história e conquistas.</h2>
+
+    <p>
+      Redenção, no Ceará, ocupa um lugar especial
+      na história do Brasil. Em 1883, tornou-se
+      pioneira na libertação das pessoas escravizadas
+      em seu território, antes da abolição nacional.
+
+      <br><br>
+
+      Uma cidade que carrega uma história de
+      liberdade, coragem e transformação.
+      Este portal nasce para valorizar também
+      as pessoas que ajudam a construir seu futuro.
+    </p>
+  </div>
+
+  <img
+    src="https://commons.wikimedia.org/wiki/Special:FilePath/Reden%C3%A7%C3%A3o%20-%20Ceara.JPG?width=1000"
+    alt="Vista de Redenção, Ceará"
+  >
+
+</section>
+
+<section class="cta" id="participar">
+  <h2>Sua participação faz a diferença.</h2>
+
+  <p>
+    Em breve você poderá criar sua conta,
+    avaliar profissionais e participar
+    deste espaço de reconhecimento popular.
+  </p>
+
+  <a href="#inicio" class="btn">Voltar ao início ↑</a>
+</section>
+
+</main>
+
+<footer>
+  <strong>VOZ DO CIDADÃO</strong><br>
+  Redenção — Ceará<br>
+  Um espaço de participação e reconhecimento popular.<br>
+  <small>
+    Fotografia: P397s362 / Wikimedia Commons,
+    licença CC BY-SA 4.0.
+    <a href="https://creativecommons.org/licenses/by-sa/4.0/"
+       target="_blank">Licença da imagem</a>.
+  </small>
+</footer>
+
+<script>
+function menuToggle() {
+  document.getElementById("nav").classList.toggle("active");
+}
+</script>
+
+</body>
+</html>
