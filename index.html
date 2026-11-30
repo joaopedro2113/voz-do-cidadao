@@ -4,533 +4,253 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#102b46">
-<meta name="description" content="Voz do Cidadão - Um espaço para reconhecer e valorizar os serviços públicos de Redenção, Ceará.">
 <title>Voz do Cidadão | Redenção - CE</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
 <style>
-:root {
-  --navy:#102b46;
-  --blue:#1976d2;
-  --blue-light:#eaf4ff;
-  --gold:#e6ae45;
-  --bg:#f5f7fb;
-  --white:#ffffff;
-  --text:#1b2d40;
-  --muted:#718096;
-  --border:#e6ebf1;
-  --green:#16865d;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
-
-* {box-sizing:border-box;margin:0;padding:0}
-
-html {scroll-behavior:smooth}
 
 body {
-  font-family:'DM Sans',sans-serif;
-  background:var(--bg);
-  color:var(--text);
-}
-
-button,input,select,textarea {font:inherit}
-
-button {cursor:pointer}
-
-a {text-decoration:none;color:inherit}
-
-.container {
-  width:min(1160px,92%);
-  margin:auto;
+  font-family: Arial, sans-serif;
+  background: #f4f7fb;
+  color: #18324d;
 }
 
 header {
-  background:white;
-  position:sticky;
-  top:0;
-  z-index:50;
-  border-bottom:1px solid var(--border);
-}
-
-.nav {
-  min-height:76px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
+  background: white;
+  padding: 20px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 12px #00000010;
 }
 
 .logo {
-  font-family:'Manrope',sans-serif;
-  font-size:21px;
-  font-weight:800;
-  color:var(--navy);
-  letter-spacing:-1px;
+  font-size: 23px;
+  font-weight: bold;
+  color: #1764a5;
 }
 
-.logo span {color:var(--blue)}
-
-.nav-links {
-  display:flex;
-  align-items:center;
-  gap:27px;
-  font-size:14px;
-  font-weight:700;
-  color:#536579;
+nav a {
+  text-decoration: none;
+  color: #40546a;
+  margin-left: 22px;
+  font-weight: bold;
 }
-
-.nav-links a:hover {color:var(--blue)}
-
-.btn {
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  border:0;
-  border-radius:9px;
-  padding:12px 19px;
-  background:var(--blue);
-  color:white;
-  font-weight:700;
-  transition:.2s;
-}
-
-.btn:hover {filter:brightness(.94);transform:translateY(-1px)}
-
-.btn-outline {
-  background:white;
-  color:var(--navy);
-  border:1px solid var(--border);
-}
-
-.btn-dark {background:var(--navy)}
-
-.btn-small {padding:9px 14px;font-size:13px}
 
 .hero {
-  min-height:460px;
-  display:flex;
-  align-items:center;
-  position:relative;
-  overflow:hidden;
+  min-height: 420px;
+  padding: 90px 10%;
+  color: white;
   background:
-    linear-gradient(90deg,rgba(9,32,54,.94),rgba(9,32,54,.66),rgba(9,32,54,.24)),
-    url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=2000&q=85')
-    center/cover no-repeat;
-  color:white;
+    linear-gradient(90deg, #102b48e8, #102b4860),
+    url("https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1800&q=85")
+    center/cover;
 }
 
-.hero::after {
-  content:"";
-  position:absolute;
-  bottom:-100px;
-  right:-50px;
-  width:450px;
-  height:250px;
-  background:rgba(40,137,215,.16);
-  border-radius:50%;
-  filter:blur(50px);
-}
-
-.hero-content {
-  max-width:680px;
-  padding:75px 0;
-  position:relative;
-  z-index:1;
-}
-
-.location {
-  display:inline-block;
-  color:#c7e4ff;
-  font-size:12px;
-  font-weight:800;
-  letter-spacing:2px;
-  margin-bottom:22px;
+.hero small {
+  color: #9bd2ff;
+  font-weight: bold;
+  letter-spacing: 2px;
 }
 
 .hero h1 {
-  font-family:'Manrope',sans-serif;
-  font-size:clamp(38px,6vw,65px);
-  line-height:1.09;
-  letter-spacing:-2px;
-  margin-bottom:20px;
+  font-size: clamp(35px, 5vw, 58px);
+  max-width: 650px;
+  margin: 20px 0;
+  line-height: 1.12;
 }
-
-.hero h1 span {color:#70bdff}
 
 .hero p {
-  font-size:17px;
-  line-height:1.8;
-  color:#e0eaf4;
-  max-width:580px;
-  margin-bottom:30px;
+  font-size: 18px;
+  line-height: 1.7;
+  max-width: 580px;
 }
 
-.hero-actions {
-  display:flex;
-  flex-wrap:wrap;
-  gap:12px;
+.btn {
+  display: inline-block;
+  background: #2389d5;
+  color: white;
+  border: none;
+  padding: 14px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-top: 25px;
+  text-decoration: none;
 }
 
-.hero .btn {padding:15px 22px}
-
-.hero .btn-outline {
-  background:rgba(255,255,255,.1);
-  color:white;
-  border-color:rgba(255,255,255,.35);
+.section {
+  padding: 65px 7%;
+  text-align: center;
 }
 
-.section {padding:75px 0}
-
-.section-heading {
-  text-align:center;
-  margin-bottom:38px;
+.section h2 {
+  font-size: 30px;
+  margin-bottom: 15px;
 }
 
-.section-heading h2 {
-  font-family:'Manrope',sans-serif;
-  font-size:31px;
-  letter-spacing:-1px;
-  color:var(--navy);
-  margin-bottom:10px;
+.section > p {
+  color: #718096;
+  margin-bottom: 35px;
 }
 
-.section-heading p {color:var(--muted);font-size:15px}
-
-.features {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:20px;
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 22px;
 }
 
-.feature {
-  background:white;
-  border:1px solid var(--border);
-  border-radius:16px;
-  padding:27px;
-  box-shadow:0 8px 30px rgba(20,50,80,.035);
+.card {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  text-align: left;
+  box-shadow: 0 5px 25px #102b480c;
 }
 
-.feature-icon {
-  width:48px;
-  height:48px;
-  display:grid;
-  place-items:center;
-  border-radius:13px;
-  background:var(--blue-light);
-  font-size:23px;
-  margin-bottom:20px;
+.card .emoji {
+  font-size: 32px;
+  margin-bottom: 15px;
 }
 
-.feature h3 {font-size:17px;margin-bottom:9px}
-
-.feature p {
-  font-size:14px;
-  line-height:1.7;
-  color:var(--muted);
+.card h3 {
+  margin-bottom: 12px;
 }
 
-.city-banner {
-  background:var(--navy);
-  color:white;
-  border-radius:18px;
-  padding:38px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:25px;
-  overflow:hidden;
+.card p {
+  color: #718096;
+  line-height: 1.6;
 }
 
-.city-banner h2 {
-  font-family:'Manrope',sans-serif;
-  font-size:28px;
-  margin-bottom:10px;
+.login-area {
+  background: #eaf1f8;
+  padding: 65px 15px;
 }
 
-.city-banner p {color:#c8d8e8;line-height:1.7;max-width:650px}
-
-.city-symbol {font-size:65px;opacity:.8}
-
-.section-white {background:white}
-
-.section-top {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  margin-bottom:28px;
+.login-box {
+  max-width: 450px;
+  background: white;
+  padding: 35px;
+  margin: auto;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px #102b4815;
 }
 
-.section-top h2 {
-  font-family:'Manrope',sans-serif;
-  font-size:27px;
-  color:var(--navy);
+.login-box h2 {
+  text-align: center;
+  margin-bottom: 10px;
 }
 
-.section-top p {color:var(--muted);font-size:14px;margin-top:6px}
-
-.professionals {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:20px;
+.subtitle {
+  text-align: center;
+  color: #718096;
+  margin-bottom: 25px;
 }
 
-.professional-card {
-  background:white;
-  border:1px solid var(--border);
-  border-radius:15px;
-  padding:24px;
-  transition:.2s;
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
 }
 
-.professional-card:hover {
-  transform:translateY(-3px);
-  box-shadow:0 12px 28px rgba(20,50,80,.07);
+.tabs button {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #dce5ef;
+  background: #f5f8fc;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
 }
 
-.professional-icon {
-  width:53px;
-  height:53px;
-  display:grid;
-  place-items:center;
-  background:var(--blue-light);
-  border-radius:50%;
-  font-size:25px;
-  margin-bottom:17px;
+.tabs button.active {
+  background: #176db0;
+  color: white;
+  border-color: #176db0;
 }
 
-.professional-card h3 {font-size:18px;margin-bottom:6px}
-
-.professional-card .position {
-  color:var(--muted);
-  font-size:13px;
-  margin-bottom:15px;
+label {
+  display: block;
+  font-weight: bold;
+  font-size: 14px;
+  margin: 15px 0 7px;
 }
 
-.rating {
-  color:#e7a92f;
-  font-size:18px;
-  letter-spacing:2px;
+input, select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #dce5ef;
+  border-radius: 8px;
+  font-size: 15px;
+  outline-color: #2389d5;
 }
 
-.rating-info {
-  color:var(--muted);
-  font-size:12px;
-  margin-top:5px;
+.submit {
+  width: 100%;
+  background: #176db0;
+  color: white;
+  border: none;
+  padding: 15px;
+  margin-top: 22px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 16px;
 }
 
-.evaluate-btn {width:100%;margin-top:18px}
-
-.empty-state {
-  grid-column:1/-1;
-  text-align:center;
-  padding:45px 20px;
-  border:1px dashed #cbd6e2;
-  border-radius:15px;
-  color:var(--muted);
-  background:white;
+.submit:disabled {
+  opacity: .6;
+  cursor: wait;
 }
 
-.empty-state strong {display:block;color:var(--navy);margin-bottom:8px}
-
-.how-grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:22px;
+#message {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.5;
 }
 
-.step {
-  text-align:center;
-  padding:25px;
+.account {
+  display: none;
+  text-align: center;
+  background: #f0f7ff;
+  border-radius: 10px;
+  padding: 20px;
+  line-height: 1.8;
 }
-
-.step-number {
-  width:43px;
-  height:43px;
-  margin:0 auto 17px;
-  display:grid;
-  place-items:center;
-  background:var(--blue);
-  color:white;
-  font-weight:800;
-  border-radius:50%;
-}
-
-.step h3 {margin-bottom:9px}
-
-.step p {font-size:14px;line-height:1.7;color:var(--muted)}
 
 footer {
-  background:#0b2035;
-  color:white;
-  padding:45px 0 25px;
+  background: #102b48;
+  color: white;
+  text-align: center;
+  padding: 30px;
 }
 
-.footer-content {
-  display:flex;
-  justify-content:space-between;
-  gap:25px;
-  flex-wrap:wrap;
-  margin-bottom:35px;
-}
+@media(max-width:600px) {
+  header {
+    padding: 18px;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
 
-footer p {color:#aebdcd;font-size:13px;line-height:1.8}
+  nav a {
+    margin-left: 10px;
+    font-size: 13px;
+  }
 
-.footer-bottom {
-  border-top:1px solid rgba(255,255,255,.12);
-  padding-top:20px;
-  color:#aebdcd;
-  font-size:12px;
-  text-align:center;
-}
+  .hero {
+    padding: 70px 7%;
+  }
 
-.modal {
-  position:fixed;
-  inset:0;
-  background:rgba(5,18,32,.72);
-  z-index:100;
-  display:none;
-  align-items:center;
-  justify-content:center;
-  padding:18px;
-  overflow-y:auto;
-}
-
-.modal.open {display:flex}
-
-.modal-box {
-  background:white;
-  width:min(460px,100%);
-  padding:30px;
-  border-radius:17px;
-  position:relative;
-  margin:auto;
-}
-
-.modal-box h2 {
-  font-family:'Manrope',sans-serif;
-  color:var(--navy);
-  margin-bottom:8px;
-}
-
-.modal-subtitle {
-  color:var(--muted);
-  font-size:14px;
-  margin-bottom:24px;
-  line-height:1.6;
-}
-
-.close {
-  position:absolute;
-  top:15px;
-  right:17px;
-  border:0;
-  background:none;
-  font-size:25px;
-  color:var(--muted);
-}
-
-.form-group {margin-bottom:16px}
-
-.form-group label {
-  display:block;
-  font-size:13px;
-  font-weight:700;
-  margin-bottom:7px;
-}
-
-.form-group input,
-.form-group select,
-.form-group textarea {
-  width:100%;
-  border:1px solid #dce3eb;
-  background:#fbfcfe;
-  padding:13px;
-  border-radius:9px;
-  outline:none;
-  color:var(--text);
-}
-
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-  border-color:var(--blue);
-  box-shadow:0 0 0 3px rgba(25,118,210,.09);
-}
-
-.form-group textarea {resize:vertical;min-height:100px}
-
-.form-submit {width:100%;margin-top:5px}
-
-.switch-text {
-  text-align:center;
-  margin-top:19px;
-  font-size:13px;
-  color:var(--muted);
-}
-
-.switch-text button {
-  border:0;
-  background:none;
-  color:var(--blue);
-  font-weight:800;
-}
-
-.form-message {
-  display:none;
-  padding:12px;
-  border-radius:8px;
-  font-size:13px;
-  margin-bottom:15px;
-  line-height:1.5;
-}
-
-.form-message.show {display:block}
-.form-message.error {background:#fff0f0;color:#a32c2c}
-.form-message.success {background:#eaf8f0;color:#166b43}
-
-.user-area {
-  display:none;
-  align-items:center;
-  gap:10px;
-  font-size:13px;
-  font-weight:700;
-}
-
-.user-area.visible {display:flex}
-
-.user-name {color:var(--navy)}
-
-.mobile-menu {display:none}
-
-.hidden {display:none!important}
-
-@media(max-width:800px) {
-  .nav-links {gap:12px}
-  .nav-links a:not(.btn) {display:none}
-  .features,.professionals,.how-grid {grid-template-columns:1fr 1fr}
-  .hero {min-height:420px}
-}
-
-@media(max-width:540px) {
-  .nav {min-height:67px}
-  .logo {font-size:18px}
-  .nav-links {gap:7px}
-  .nav-links .btn {padding:9px 11px;font-size:12px}
-  .features,.professionals,.how-grid {grid-template-columns:1fr}
-  .hero h1 {font-size:42px}
-  .hero p {font-size:15px}
-  .section {padding:55px 0}
-  .section-heading h2 {font-size:26px}
-  .city-banner {padding:25px}
-  .city-symbol {display:none}
-  .section-top {align-items:flex-start;flex-direction:column}
-  .modal-box {padding:24px 20px}
+  .login-box {
+    padding: 25px 20px;
+  }
 }
 </style>
 </head>
@@ -538,818 +258,291 @@ footer p {color:#aebdcd;font-size:13px;line-height:1.8}
 <body>
 
 <header>
-  <div class="container nav">
-    <a href="#" class="logo">VOZ DO <span>CIDADÃO.</span></a>
-
-    <nav class="nav-links">
-      <a href="#inicio">Início</a>
-      <a href="#cidade">Nossa cidade</a>
-      <a href="#profissionais">Avaliações</a>
-      <a href="#como-funciona">Como funciona</a>
-
-      <button class="btn" id="loginButton" onclick="openModal('loginModal')">
-        Entrar
-      </button>
-
-      <div class="user-area" id="userArea">
-        <span class="user-name" id="userName"></span>
-        <button class="btn btn-outline btn-small" onclick="logout()">
-          Sair
-        </button>
-      </div>
-    </nav>
-  </div>
+  <div class="logo">VOZ DO CIDADÃO.</div>
+  <nav>
+    <a href="#inicio">Início</a>
+    <a href="#cidade">Nossa cidade</a>
+    <a href="#participar">Participar</a>
+  </nav>
 </header>
 
-<main>
-
 <section class="hero" id="inicio">
-  <div class="container">
-    <div class="hero-content">
-      <div class="location">📍 REDENÇÃO — CEARÁ</div>
-
-      <h1>A voz da cidade <span>merece ser ouvida.</span></h1>
-
-      <p>
-        Um espaço para reconhecer, avaliar e valorizar as pessoas
-        que fazem a diferença nos serviços públicos de Redenção.
-        Sua participação ajuda a construir uma cidade melhor.
-      </p>
-
-      <div class="hero-actions">
-        <a href="#profissionais" class="btn">
-          Conheça os profissionais →
-        </a>
-
-        <button class="btn btn-outline" onclick="openModal('registerModal')">
-          Participar do projeto
-        </button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    <div class="section-heading">
-      <h2>Participe da sua cidade</h2>
-      <p>Uma plataforma de participação e reconhecimento público.</p>
-    </div>
-
-    <div class="features">
-      <article class="feature">
-        <div class="feature-icon">⭐</div>
-        <h3>Avalie profissionais</h3>
-        <p>
-          Reconheça os profissionais que prestam um bom serviço
-          à população.
-        </p>
-      </article>
-
-      <article class="feature">
-        <div class="feature-icon">💬</div>
-        <h3>Deixe sua mensagem</h3>
-        <p>
-          Compartilhe sua experiência com respeito e ajude
-          a valorizar um bom atendimento.
-        </p>
-      </article>
-
-      <article class="feature">
-        <div class="feature-icon">🤝</div>
-        <h3>Valorize quem trabalha</h3>
-        <p>
-          Dê visibilidade às pessoas que fazem a diferença
-          na nossa comunidade.
-        </p>
-      </article>
-    </div>
-  </div>
+  <small>📍 REDENÇÃO — CEARÁ</small>
+  <h1>A voz da cidade merece ser ouvida.</h1>
+  <p>
+    Um espaço para reconhecer, avaliar e valorizar
+    as pessoas que fazem a diferença nos serviços
+    públicos de Redenção.
+  </p>
+  <a href="#participar" class="btn">PARTICIPE DO PROJETO →</a>
 </section>
 
 <section class="section" id="cidade">
-  <div class="container">
-    <div class="city-banner">
-      <div>
-        <h2>Redenção, terra de história e liberdade.</h2>
-        <p>
-          Nossa cidade carrega uma história importante na luta
-          pela liberdade. Foi pioneira na abolição da escravidão
-          no Brasil, em 1883. Um lugar de memória, cultura e
-          participação cidadã.
-        </p>
-      </div>
-      <div class="city-symbol">🏛️</div>
+  <h2>Participe da sua cidade</h2>
+  <p>Uma plataforma para aproximar a população dos serviços públicos.</p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="emoji">⭐</div>
+      <h3>Avalie profissionais</h3>
+      <p>Reconheça quem presta um bom serviço à população.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">💬</div>
+      <h3>Deixe sua mensagem</h3>
+      <p>Compartilhe sua experiência com respeito.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🤝</div>
+      <h3>Valorize quem trabalha</h3>
+      <p>Dê visibilidade às pessoas que fazem a diferença na cidade.</p>
     </div>
   </div>
 </section>
 
-<section class="section section-white" id="profissionais">
-  <div class="container">
-    <div class="section-top">
-      <div>
-        <h2>Profissionais da nossa cidade</h2>
-        <p>Conheça e reconheça quem trabalha por Redenção.</p>
+<section class="login-area" id="participar">
+  <div class="login-box">
+
+    <h2>Bem-vindo ao portal!</h2>
+    <p class="subtitle">Entre ou crie sua conta gratuitamente.</p>
+
+    <div id="authArea">
+
+      <div class="tabs">
+        <button id="loginTab" class="active" type="button"
+          onclick="changeMode('login')">Entrar</button>
+
+        <button id="registerTab" type="button"
+          onclick="changeMode('register')">Cadastrar</button>
       </div>
 
-      <button class="btn btn-small" onclick="openModal('registerModal')">
-        Fazer cadastro
-      </button>
+      <form id="authForm">
+
+        <div id="nameField" style="display:none">
+          <label>Nome completo</label>
+          <input type="text" id="name" placeholder="Seu nome completo">
+        </div>
+
+        <div id="typeField" style="display:none">
+          <label>Como você participa?</label>
+          <select id="userType">
+            <option value="cidadao">Cidadão</option>
+            <option value="servidor">Servidor público</option>
+          </select>
+        </div>
+
+        <label>E-mail</label>
+        <input type="email" id="email"
+          placeholder="seuemail@email.com" required>
+
+        <label>Senha</label>
+        <input type="password" id="password"
+          placeholder="Mínimo de 6 caracteres"
+          minlength="6" required>
+
+        <button class="submit" id="submitButton" type="submit">
+          ENTRAR
+        </button>
+
+      </form>
+
+      <div id="message" role="status" aria-live="polite"></div>
+
     </div>
 
-    <div class="professionals" id="professionalsList">
-      <div class="empty-state">
-        <strong>Carregando profissionais...</strong>
-        Aguarde um instante.
-      </div>
+    <div class="account" id="accountArea">
+      <h3>Conta conectada!</h3>
+      <p id="userInfo"></p>
+      <button class="submit" onclick="logout()">SAIR DA CONTA</button>
     </div>
+
   </div>
 </section>
-
-<section class="section" id="como-funciona">
-  <div class="container">
-    <div class="section-heading">
-      <h2>Como funciona?</h2>
-      <p>Participar é simples e rápido.</p>
-    </div>
-
-    <div class="how-grid">
-      <article class="step">
-        <div class="step-number">1</div>
-        <h3>Crie sua conta</h3>
-        <p>Faça seu cadastro gratuito para participar da plataforma.</p>
-      </article>
-
-      <article class="step">
-        <div class="step-number">2</div>
-        <h3>Escolha o profissional</h3>
-        <p>Encontre o servidor público que deseja reconhecer.</p>
-      </article>
-
-      <article class="step">
-        <div class="step-number">3</div>
-        <h3>Deixe sua avaliação</h3>
-        <p>Escolha suas estrelas e escreva uma mensagem respeitosa.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-</main>
 
 <footer>
-  <div class="container">
-    <div class="footer-content">
-      <div>
-        <div class="logo" style="color:white;margin-bottom:12px">
-          VOZ DO <span>CIDADÃO.</span>
-        </div>
-        <p>Um espaço de participação e reconhecimento cidadão.</p>
-        <p>Redenção — Ceará, Brasil.</p>
-      </div>
-
-      <div>
-        <p><strong style="color:white">Navegação</strong></p>
-        <p><a href="#inicio">Início</a></p>
-        <p><a href="#cidade">Nossa cidade</a></p>
-        <p><a href="#profissionais">Avaliações</a></p>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      © 2026 Voz do Cidadão. Projeto independente de participação cidadã.
-      Não é um portal oficial da Prefeitura de Redenção.
-    </div>
-  </div>
+  <h3>VOZ DO CIDADÃO</h3>
+  <p>Redenção — Ceará</p>
+  <p style="margin-top:10px">Um espaço de participação e reconhecimento.</p>
+  <p style="margin-top:15px;font-size:12px">
+    Projeto independente de participação cidadã.
+  </p>
 </footer>
 
-<!-- MODAL DE CADASTRO -->
-
-<div class="modal" id="registerModal">
-  <div class="modal-box">
-    <button class="close" onclick="closeModals()">×</button>
-
-    <h2>Crie sua conta</h2>
-    <p class="modal-subtitle">
-      Faça parte do Voz do Cidadão.
-    </p>
-
-    <div id="registerMessage" class="form-message"></div>
-
-    <form id="registerForm">
-      <div class="form-group">
-        <label>Nome completo</label>
-        <input type="text" id="registerName" required maxlength="100"
-          placeholder="Digite seu nome">
-      </div>
-
-      <div class="form-group">
-        <label>Seu e-mail</label>
-        <input type="email" id="registerEmail" required
-          placeholder="seuemail@email.com">
-      </div>
-
-      <div class="form-group">
-        <label>Você é:</label>
-        <select id="accountType" required>
-          <option value="citizen">Cidadão</option>
-          <option value="public_servant">Servidor público / Ocupa cargo público</option>
-        </select>
-      </div>
-
-      <div class="form-group hidden" id="jobGroup">
-        <label>Qual seu cargo ou função?</label>
-        <input type="text" id="jobTitle" maxlength="100"
-          placeholder="Ex.: Vereador, dentista, gari...">
-        <small style="color:#718096">
-          A informação será declarada pelo usuário e precisará ser verificada.
-        </small>
-      </div>
-
-      <div class="form-group">
-        <label>Crie uma senha</label>
-        <input type="password" id="registerPassword" required
-          minlength="8" placeholder="Mínimo de 8 caracteres">
-      </div>
-
-      <button class="btn form-submit" type="submit">
-        Criar minha conta
-      </button>
-    </form>
-
-    <div class="switch-text">
-      Já possui conta?
-      <button onclick="switchModal('registerModal','loginModal')">
-        Fazer login
-      </button>
-    </div>
-  </div>
-</div>
-
-<!-- MODAL DE LOGIN -->
-
-<div class="modal" id="loginModal">
-  <div class="modal-box">
-    <button class="close" onclick="closeModals()">×</button>
-
-    <h2>Bem-vindo de volta!</h2>
-    <p class="modal-subtitle">
-      Entre para participar do Voz do Cidadão.
-    </p>
-
-    <div id="loginMessage" class="form-message"></div>
-
-    <form id="loginForm">
-      <div class="form-group">
-        <label>E-mail</label>
-        <input type="email" id="loginEmail" required
-          placeholder="Seu e-mail">
-      </div>
-
-      <div class="form-group">
-        <label>Senha</label>
-        <input type="password" id="loginPassword" required
-          placeholder="Sua senha">
-      </div>
-
-      <button class="btn form-submit" type="submit">
-        Entrar na minha conta
-      </button>
-    </form>
-
-    <div class="switch-text">
-      Ainda não tem conta?
-      <button onclick="switchModal('loginModal','registerModal')">
-        Cadastre-se
-      </button>
-    </div>
-  </div>
-</div>
-
-<!-- MODAL DE AVALIAÇÃO -->
-
-<div class="modal" id="evaluationModal">
-  <div class="modal-box">
-    <button class="close" onclick="closeModals()">×</button>
-
-    <h2>Avaliar profissional</h2>
-    <p class="modal-subtitle" id="evaluationProfessionalName"></p>
-
-    <div id="evaluationMessage" class="form-message"></div>
-
-    <form id="evaluationForm">
-      <input type="hidden" id="evaluationProfessionalId">
-
-      <div class="form-group">
-        <label>Sua avaliação</label>
-        <select id="evaluationRating" required>
-          <option value="5">★★★★★ - Excelente</option>
-          <option value="4">★★★★☆ - Muito bom</option>
-          <option value="3">★★★☆☆ - Bom</option>
-          <option value="2">★★☆☆☆ - Regular</option>
-          <option value="1">★☆☆☆☆ - Precisa melhorar</option>
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label>Sua mensagem</label>
-        <textarea id="evaluationComment" maxlength="500"
-          placeholder="Conte sua experiência com respeito (opcional)"></textarea>
-      </div>
-
-      <button class="btn form-submit" type="submit">
-        Enviar avaliação
-      </button>
-    </form>
-
-    <p class="switch-text">
-      Sua avaliação será enviada para análise antes de aparecer publicamente.
-    </p>
-  </div>
-</div>
-
 <script>
-// ==========================================
-// CONFIGURAÇÃO DO SUPABASE
-// ==========================================
+/* CONEXÃO COM SUPABASE */
 
-// SUBSTITUA OS DOIS VALORES ABAIXO
-// Nunca coloque sua chave SECRET ou service_role aqui.
+const SUPABASE_URL =
+  "https://tljnfkykrmncbroklfxk.supabase.co";
 
-const SUPABASE_URL = "COLOQUE_AQUI_SEU_PROJECT_URL";
-const SUPABASE_KEY = "COLOQUE_AQUI_SUA_PUBLISHABLE_KEY";
+const SUPABASE_KEY =
+  "sb_publishable_R19Gpu7r5W91jGoj8nl21Q_P1PrfWOf";
 
-let db = null;
-let currentUser = null;
-let professionals = [];
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 
-const configured =
-  SUPABASE_URL.startsWith("https://") &&
-  SUPABASE_URL.endsWith(".supabase.co") &&
-  SUPABASE_KEY.startsWith("sb_publishable_");
+/* CONTROLE DO CADASTRO E LOGIN */
 
-if (configured && window.supabase) {
-  db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-} else {
-  console.warn("Configure o Project URL e a Publishable Key.");
+let mode = "login";
+
+function changeMode(newMode) {
+  mode = newMode;
+
+  document.getElementById("loginTab")
+    .classList.toggle("active", mode === "login");
+
+  document.getElementById("registerTab")
+    .classList.toggle("active", mode === "register");
+
+  document.getElementById("nameField").style.display =
+    mode === "register" ? "block" : "none";
+
+  document.getElementById("typeField").style.display =
+    mode === "register" ? "block" : "none";
+
+  document.getElementById("submitButton").textContent =
+    mode === "register" ? "CRIAR MINHA CONTA" : "ENTRAR";
+
+  document.getElementById("message").textContent = "";
 }
 
-// ==========================================
-// FUNÇÕES DE INTERFACE
-// ==========================================
+/* CADASTRO E LOGIN */
 
-function openModal(id) {
-  closeModals();
-  document.getElementById(id).classList.add("open");
-}
+document.getElementById("authForm")
+.addEventListener("submit", async function(event) {
 
-function closeModals() {
-  document.querySelectorAll(".modal").forEach(modal => {
-    modal.classList.remove("open");
-  });
-}
-
-function switchModal(from, to) {
-  document.getElementById(from).classList.remove("open");
-  document.getElementById(to).classList.add("open");
-}
-
-document.querySelectorAll(".modal").forEach(modal => {
-  modal.addEventListener("click", event => {
-    if (event.target === modal) closeModals();
-  });
-});
-
-function showMessage(id, message, type) {
-  const element = document.getElementById(id);
-  element.textContent = message;
-  element.className = "form-message show " + type;
-}
-
-function clearMessage(id) {
-  const element = document.getElementById(id);
-  element.textContent = "";
-  element.className = "form-message";
-}
-
-// ==========================================
-// TIPO DE CONTA
-// ==========================================
-
-document.getElementById("accountType").addEventListener("change", event => {
-  const isServant = event.target.value === "public_servant";
-
-  document.getElementById("jobGroup").classList.toggle(
-    "hidden",
-    !isServant
-  );
-
-  document.getElementById("jobTitle").required = isServant;
-});
-
-// ==========================================
-// CADASTRO
-// ==========================================
-
-document.getElementById("registerForm").addEventListener("submit", async event => {
   event.preventDefault();
 
-  if (!db) {
-    showMessage("registerMessage",
-      "Configure primeiro as informações de conexão do Supabase.",
-      "error");
-    return;
-  }
+  const button = document.getElementById("submitButton");
+  const message = document.getElementById("message");
 
-  const name = document.getElementById("registerName").value.trim();
-  const email = document.getElementById("registerEmail").value.trim();
-  const password = document.getElementById("registerPassword").value;
-  const accountType = document.getElementById("accountType").value;
-  const jobTitle = document.getElementById("jobTitle").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
 
-  if (name.length < 3) {
-    showMessage("registerMessage","Informe seu nome completo.","error");
-    return;
-  }
-
-  if (password.length < 8) {
-    showMessage("registerMessage","A senha precisa ter pelo menos 8 caracteres.","error");
-    return;
-  }
-
-  if (accountType === "public_servant" && !jobTitle) {
-    showMessage("registerMessage","Informe seu cargo ou função.","error");
-    return;
-  }
-
-  const button = event.submitter;
   button.disabled = true;
-  button.textContent = "Criando conta...";
+  message.textContent = "Aguarde, estamos processando...";
 
-  const {data,error} = await db.auth.signUp({
-    email,
-    password,
-    options: {
-      emailRedirectTo: window.location.origin + window.location.pathname,
-      data: {
-        full_name: name,
-        account_type: accountType,
-        job_title: accountType === "public_servant" ? jobTitle : null
+  try {
+
+    if (mode === "register") {
+
+      const name = document.getElementById("name").value.trim();
+      const userType = document.getElementById("userType").value;
+
+      if (!name) {
+        throw new Error("Informe seu nome completo.");
       }
+
+      const { data, error } = await db.auth.signUp({
+        email: email,
+        password: password,
+        options: {
+          data: {
+            full_name: name,
+            user_type: userType
+          }
+        }
+      });
+
+      if (error) throw error;
+
+      if (data.session) {
+        message.textContent = "Cadastro realizado com sucesso!";
+        showAccount(data.user);
+      } else {
+        message.textContent =
+          "Cadastro iniciado! Verifique seu e-mail para confirmar sua conta antes de entrar.";
+      }
+
+    } else {
+
+      const { data, error } = await db.auth.signInWithPassword({
+        email: email,
+        password: password
+      });
+
+      if (error) throw error;
+
+      message.textContent = "Login realizado!";
+      showAccount(data.user);
+
     }
-  });
 
-  button.disabled = false;
-  button.textContent = "Criar minha conta";
+  } catch (error) {
 
-  if (error) {
-    showMessage("registerMessage",error.message,"error");
-    return;
+    message.textContent = "Não foi possível concluir: " + error.message;
+
+  } finally {
+
+    button.disabled = false;
+
   }
 
-  if (data.session) {
-    showMessage("registerMessage","Conta criada! Bem-vindo ao Voz do Cidadão.","success");
-    setTimeout(() => {
-      closeModals();
-      document.getElementById("registerForm").reset();
-      updateUser(data.user);
-      loadProfessionals();
-    },1000);
-  } else {
-    showMessage("registerMessage",
-      "Cadastro realizado! Confira seu e-mail para confirmar a conta antes de entrar.",
-      "success");
-  }
 });
 
-// ==========================================
-// LOGIN
-// ==========================================
+/* MOSTRAR CONTA */
 
-document.getElementById("loginForm").addEventListener("submit", async event => {
-  event.preventDefault();
+function showAccount(user) {
 
-  if (!db) {
-    showMessage("loginMessage","Configure primeiro a conexão do Supabase.","error");
-    return;
-  }
+  document.getElementById("authArea").style.display = "none";
 
-  const email = document.getElementById("loginEmail").value.trim();
-  const password = document.getElementById("loginPassword").value;
+  const account = document.getElementById("accountArea");
+  account.style.display = "block";
 
-  const button = event.submitter;
-  button.disabled = true;
-  button.textContent = "Entrando...";
+  const name = user.user_metadata?.full_name || user.email;
+  const type = user.user_metadata?.user_type || "Não informado";
 
-  const {data,error} = await db.auth.signInWithPassword({
-    email,
-    password
-  });
+  document.getElementById("userInfo").textContent =
+    "Olá, " + name + "! Tipo de conta: " +
+    (type === "cidadao" ? "Cidadão" : "Servidor público");
 
-  button.disabled = false;
-  button.textContent = "Entrar na minha conta";
-
-  if (error) {
-    showMessage("loginMessage",error.message,"error");
-    return;
-  }
-
-  updateUser(data.user);
-  closeModals();
-  document.getElementById("loginForm").reset();
-  await loadProfessionals();
-});
-
-// ==========================================
-// SESSÃO E SAÍDA
-// ==========================================
-
-async function updateUser(user) {
-  currentUser = user;
-
-  const loginButton = document.getElementById("loginButton");
-  const userArea = document.getElementById("userArea");
-
-  if (user) {
-    loginButton.style.display = "none";
-    userArea.classList.add("visible");
-
-    let displayName = user.user_metadata?.full_name || user.email;
-
-    document.getElementById("userName").textContent =
-      "Olá, " + displayName.split(" ")[0];
-  } else {
-    loginButton.style.display = "inline-flex";
-    userArea.classList.remove("visible");
-    document.getElementById("userName").textContent = "";
-  }
 }
+
+/* SAIR */
 
 async function logout() {
-  if (!db) return;
 
-  const {error} = await db.auth.signOut();
-
-  if (error) {
-    alert("Não foi possível sair da conta: " + error.message);
-    return;
-  }
-
-  updateUser(null);
-  loadProfessionals();
-}
-
-async function initializeAuth() {
-  if (!db) return;
-
-  const {data} = await db.auth.getSession();
-  updateUser(data.session?.user || null);
-
-  db.auth.onAuthStateChange((_event,session) => {
-    updateUser(session?.user || null);
-  });
-}
-
-// ==========================================
-// PROFISSIONAIS E AVALIAÇÕES
-// ==========================================
-
-async function loadProfessionals() {
-  const list = document.getElementById("professionalsList");
-
-  if (!db) {
-    list.innerHTML = `
-      <div class="empty-state">
-        <strong>Conexão ainda não configurada.</strong>
-        Configure o endereço e a chave pública do Supabase.
-      </div>`;
-    return;
-  }
-
-  list.innerHTML = `
-    <div class="empty-state">
-      <strong>Carregando...</strong>
-      Buscando os profissionais cadastrados.
-    </div>`;
-
-  const {data,error} = await db
-    .from("professionals")
-    .select("id,name,position,department,active")
-    .eq("active",true)
-    .order("name");
+  const { error } = await db.auth.signOut();
 
   if (error) {
-    list.innerHTML = `
-      <div class="empty-state">
-        <strong>Não foi possível carregar os profissionais.</strong>
-        Verifique a conexão e as permissões do banco de dados.
-      </div>`;
-    console.error(error);
+    alert("Não foi possível sair: " + error.message);
     return;
   }
 
-  professionals = data || [];
+  document.getElementById("accountArea").style.display = "none";
+  document.getElementById("authArea").style.display = "block";
 
-  if (!professionals.length) {
-    list.innerHTML = `
-      <div class="empty-state">
-        <strong>Estamos preparando nosso mural!</strong>
-        Os profissionais de Redenção aparecerão aqui assim que forem cadastrados.
-      </div>`;
-    return;
-  }
+  document.getElementById("authForm").reset();
 
-  const {data:evaluations} = await db
-    .from("evaluations")
-    .select("professional_id,rating")
-    .eq("status","approved");
-
-  const stats = {};
-
-  (evaluations || []).forEach(item => {
-    if (!stats[item.professional_id]) {
-      stats[item.professional_id] = {total:0,count:0};
-    }
-
-    stats[item.professional_id].total += item.rating;
-    stats[item.professional_id].count++;
-  });
-
-  list.innerHTML = professionals.map(professional => {
-    const stat = stats[professional.id] || {total:0,count:0};
-    const average = stat.count
-      ? (stat.total / stat.count).toFixed(1)
-      : "0.0";
-
-    const stars = stat.count
-      ? "★".repeat(Math.round(Number(average))) +
-        "☆".repeat(5 - Math.round(Number(average)))
-      : "☆☆☆☆☆";
-
-    const emoji = professional.position.toLowerCase().includes("gari")
-      ? "🧹"
-      : professional.position.toLowerCase().includes("dent")
-      ? "🦷"
-      : professional.position.toLowerCase().includes("vereador") ||
-        professional.position.toLowerCase().includes("prefeito")
-      ? "🏛️"
-      : "👤";
-
-    return `
-      <article class="professional-card">
-        <div class="professional-icon">${emoji}</div>
-        <h3>${escapeHTML(professional.name)}</h3>
-        <p class="position">${escapeHTML(professional.position)}</p>
-        <div class="rating">${stars}</div>
-        <div class="rating-info">
-          ${stat.count ? average + " de 5 • " + stat.count + " avaliação(ões)" : "Ainda sem avaliações"}
-        </div>
-        <button class="btn evaluate-btn"
-          onclick="openEvaluation('${professional.id}')">
-          Avaliar profissional
-        </button>
-      </article>`;
-  }).join("");
+  changeMode("login");
 }
 
-function escapeHTML(value) {
-  return String(value || "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  })[char]);
+/* VERIFICAR SESSÃO EXISTENTE */
+
+async function checkSession() {
+
+  const { data, error } = await db.auth.getSession();
+
+  if (!error && data.session) {
+    showAccount(data.session.user);
+  }
+
 }
 
-// ==========================================
-// ABRIR FORMULÁRIO DE AVALIAÇÃO
-// ==========================================
+checkSession();
 
-async function openEvaluation(id) {
-  if (!currentUser) {
-    openModal("loginModal");
-    showMessage("loginMessage",
-      "Entre na sua conta para avaliar um profissional.",
-      "error");
-    return;
+/* ACOMPANHAR ALTERAÇÕES DE LOGIN */
+
+db.auth.onAuthStateChange((event, session) => {
+
+  if (event === "SIGNED_IN" && session) {
+    showAccount(session.user);
   }
 
-  const professional = professionals.find(item => item.id === id);
-  if (!professional) return;
-
-  const {data:existing,error} = await db
-    .from("evaluations")
-    .select("id")
-    .eq("user_id",currentUser.id)
-    .eq("professional_id",id)
-    .maybeSingle();
-
-  if (error) {
-    alert("Não foi possível verificar sua avaliação.");
-    return;
-  }
-
-  if (existing) {
-    alert("Você já enviou uma avaliação para este profissional.");
-    return;
-  }
-
-  document.getElementById("evaluationProfessionalId").value = id;
-  document.getElementById("evaluationProfessionalName").textContent =
-    professional.name + " — " + professional.position;
-
-  document.getElementById("evaluationRating").value = "5";
-  document.getElementById("evaluationComment").value = "";
-
-  clearMessage("evaluationMessage");
-  openModal("evaluationModal");
-}
-
-// ==========================================
-// ENVIAR AVALIAÇÃO
-// ==========================================
-
-document.getElementById("evaluationForm").addEventListener("submit", async event => {
-  event.preventDefault();
-
-  if (!currentUser) {
-    closeModals();
-    openModal("loginModal");
-    return;
-  }
-
-  const professionalId =
-    document.getElementById("evaluationProfessionalId").value;
-
-  const rating =
-    Number(document.getElementById("evaluationRating").value);
-
-  const comment =
-    document.getElementById("evaluationComment").value.trim();
-
-  if (comment.length > 500) {
-    showMessage("evaluationMessage","A mensagem deve ter até 500 caracteres.","error");
-    return;
-  }
-
-  const button = event.submitter;
-  button.disabled = true;
-  button.textContent = "Enviando...";
-
-  const {error} = await db
-    .from("evaluations")
-    .insert({
-      user_id:currentUser.id,
-      professional_id:professionalId,
-      rating,
-      comment:comment || null,
-      status:"pending"
-    });
-
-  button.disabled = false;
-  button.textContent = "Enviar avaliação";
-
-  if (error) {
-    if (error.code === "23505") {
-      showMessage("evaluationMessage",
-        "Você já enviou uma avaliação para este profissional.",
-        "error");
-    } else {
-      showMessage("evaluationMessage",
-        "Não foi possível enviar. Verifique sua conexão e tente novamente.",
-        "error");
-    }
-
-    console.error(error);
-    return;
-  }
-
-  showMessage("evaluationMessage",
-    "Sua avaliação foi enviada! Ela ficará aguardando aprovação antes de aparecer publicamente.",
-    "success");
-
-  setTimeout(() => {
-    closeModals();
-    document.getElementById("evaluationForm").reset();
-  },2200);
 });
-
-// ==========================================
-// INICIALIZAÇÃO
-// ==========================================
-
-async function startSite() {
-  if (!db) {
-    loadProfessionals();
-    return;
-  }
-
-  await initializeAuth();
-  await loadProfessionals();
-}
-
-startSite();
 
 </script>
 
